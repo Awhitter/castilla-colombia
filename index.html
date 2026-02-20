@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Castilla la Nueva — Colombia's Llanos Heartland</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --gold: #C8A951;
+    --green-deep: #1B4332;
+    --green-mid: #2D6A4F;
+    --green-light: #40916C;
+    --cream: #FDFCF7;
+    --warm-gray: #F5F0E8;
+    --text: #1A1A1A;
+    --text-light: #4A4A4A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 4rem 2rem;
+    position: relative;
+    background:
+      linear-gradient(180deg, rgba(27,67,50,0) 0%, rgba(27,67,50,0.85) 70%),
+      linear-gradient(135deg, #2D6A4F 0%, #52B788 40%, #95D5B2 70%, #D8F3DC 100%);
+    background-size: cover;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 120% 60% at 30% 80%, rgba(200,169,81,0.15), transparent),
+      radial-gradient(ellipse 80% 40% at 70% 20%, rgba(82,183,136,0.2), transparent);
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 900px;
+    z-index: 1;
+  }
+
+  .hero-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.85);
+    max-width: 600px;
+    font-weight: 300;
+  }
+
+  /* ── Scroll indicator ── */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .scroll-hint span {
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.3);
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  /* ── Section base ── */
+  section {
+    padding: 5rem 2rem;
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-weight: 600;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green-light);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    color: var(--green-deep);
+  }
+
+  .prose {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text-light);
+    max-width: 700px;
+  }
+
+  .prose + .prose { margin-top: 1.25rem; }
+
+  /* ── Stats row ── */
+  .stats-section {
+    background: var(--green-deep);
+    color: #fff;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2.5rem;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── Cards ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 3px solid var(--green-light);
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(27,67,50,0.12);
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--green-deep);
+    margin-bottom: 0.75rem;
+  }
+
+  .card p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--text-light);
+  }
+
+  /* ── Map section ── */
+  .map-section {
+    background: var(--warm-gray);
+  }
+
+  .map-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .map-container { grid-template-columns: 1fr; }
+  }
+
+  .map-embed {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    aspect-ratio: 4/3;
+  }
+
+  .map-embed iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* ── Timeline ── */
+  .timeline {
+    position: relative;
+    margin-top: 2.5rem;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--gold), var(--green-light));
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 2rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 0.35rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--cream);
+    transform: translateX(-4px);
+  }
+
+  .timeline-year {
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--green-light);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-light);
+  }
+
+  /* ── Quote ── */
+  .quote-section {
+    background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
+    text-align: center;
+    padding: 6rem 2rem;
+  }
+
+  blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-style: italic;
+    color: #fff;
+    line-height: 1.5;
+    max-width: 750px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .quote-attr {
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── Footer ── */
+  footer {
+    padding: 3rem 2rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    border-top: 1px solid rgba(0,0,0,0.06);
+  }
+
+  footer a {
+    color: var(--green-light);
+    text-decoration: none;
+  }
+
+  /* ── Reveal animation ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label">Meta Department, Colombia</div>
+    <h1>Castilla <em>la Nueva</em></h1>
+    <p class="hero-sub">A small municipality in Colombia's vast Llanos plains — where the Andes give way to endless grasslands, oil wealth meets cowboy culture, and the rivers chart the rhythm of life.</p>
+  </div>
+  <div class="scroll-hint">
+    scroll
+    <span></span>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid reveal">
+      <div>
+        <div class="stat-number">13,611</div>
+        <div class="stat-label">Population (2018 Census)</div>
+      </div>
+      <div>
+        <div class="stat-number">503</div>
+        <div class="stat-label">km² Area</div>
+      </div>
+      <div>
+        <div class="stat-number">350m</div>
+        <div class="stat-label">Elevation</div>
+      </div>
+      <div>
+        <div class="stat-number">3°50'N</div>
+        <div class="stat-label">Latitude</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Overview -->
+<section>
+  <div class="container reveal">
+    <div class="section-label">Overview</div>
+    <h2 class="section-title">Gateway to the Llanos</h2>
+    <p class="prose">Castilla la Nueva sits in the <strong>Meta Department</strong>, part of Colombia's Orinoquía region — the sweeping grassland plains east of the Andes known as the Llanos. The municipality lies roughly 90 kilometers south of Villavicencio, the department's capital and gateway city of nearly half a million people.</p>
+    <p class="prose">Meta Department itself is massive — 85,635 km² (larger than Austria), home to over a million people, and historically shaped by its oil economy, cattle ranching, and the long shadow of the Colombian conflict. The 2016 peace deal with the FARC opened entire regions to tourism and investment for the first time in decades.</p>
+    <p class="prose">The climate is tropical monsoon (Köppen Am), meaning intense wet seasons that transform the plains into vast seasonal wetlands, followed by dry spells where the grasslands turn golden under enormous skies. It's a landscape built for horseback — and the llanero cowboy culture remains central to identity here.</p>
+  </div>
+</section>
+
+<!-- Map + Context -->
+<section class="map-section">
+  <div class="container">
+    <div class="map-container reveal">
+      <div>
+        <div class="section-label">Location</div>
+        <h2 class="section-title">Where the Andes End and the Plains Begin</h2>
+        <p class="prose">Castilla la Nueva is part of the Piedemonte subregion — the transitional foothills where the Eastern Cordillera drops into the vast Llanos flatlands. It neighbors Acacías, Guamal, San Carlos de Guaroa, and Cubarral.</p>
+        <p class="prose" style="margin-top:1rem">The Meta River forms the department's northeastern boundary, flowing east to eventually join the Orinoco. The municipality sits at the heart of Colombia's oil country — with the nearby Castilla and Chichimene fields being among the nation's most productive.</p>
+      </div>
+      <div class="map-embed">
+        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-73.85%2C3.7%2C-73.5%2C3.95&layer=mapnik&marker=3.833%2C-73.683" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What Makes It Unique -->
+<section>
+  <div class="container">
+    <div class="section-label reveal">Character</div>
+    <h2 class="section-title reveal">What Defines Castilla la Nueva</h2>
+    <div class="cards-grid">
+      <div class="card reveal">
+        <h3>Oil & Economy</h3>
+        <p>Meta Department's economy has been historically dependent on oil and gas, and Castilla la Nueva sits at the center of it. The Castilla and Chichimene oil fields are major national producers. This has brought infrastructure investment but also the tensions that come with extractive industries.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Llanero Culture</h3>
+        <p>The Llanos produced one of Latin America's most distinct cowboy traditions. The llanero — with their horse skills, joropo music, and coleo (bull-tailing) rodeo — is to Colombia what the gaucho is to Argentina. Festivals celebrating this heritage draw visitors from across the country.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Natural Heritage</h3>
+        <p>Meta is home to Caño Cristales ("River of Five Colors"), La Macarena National Park, and parts of Chiribiquete — a UNESCO World Heritage Site. The department's post-conflict era has unlocked eco-tourism that was impossible for decades.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Post-Conflict Renewal</h3>
+        <p>Large areas of Meta were under FARC control for decades. Since the 2016 peace agreement, the department has invested heavily in tourism, agriculture diversification, and infrastructure — transforming from a conflict zone to an emerging destination.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Indigenous Peoples</h3>
+        <p>The Sikuani, Jiw, Achagua, and Guayupe peoples have deep roots in Meta. Their languages, land practices, and cultural traditions represent thousands of years of habitation in the Orinoquía — long before Colombia existed as a nation.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Geographic Center</h3>
+        <p>Just north in Puerto López stands a monument marking the exact geographic center of Colombia — Alto de Menegua. Meta's central position is both symbolic and practical: it connects the Andean highlands to the vast eastern plains.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quote -->
+<section class="quote-section">
+  <blockquote class="reveal">"Llano Grande de Colombia y Meta"</blockquote>
+  <div class="quote-attr reveal">— Motto of the Meta Department</div>
+</section>
+
+<!-- Timeline -->
+<section>
+  <div class="container">
+    <div class="section-label reveal">History</div>
+    <h2 class="section-title reveal">Key Moments</h2>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-year">Pre-Colonial</div>
+        <div class="timeline-text">The Guayupe, Sikuani, and other indigenous peoples inhabit the Llanos and Meta River basin for millennia, developing cultures adapted to the seasonal flood cycles of the plains.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-year">Colonial Era</div>
+        <div class="timeline-text">Spanish colonizers push into the Llanos, establishing cattle ranches. The region remains sparsely settled — its vastness and seasonal floods make it inhospitable to European-style agriculture.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-year">1960</div>
+        <div class="timeline-text">Meta officially becomes Colombia's 17th department (July 1). Its flag features 17 horizontal stripes to mark this. Villavicencio grows as the regional capital.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-year">1970s–2000s</div>
+        <div class="timeline-text">Oil discovery transforms the region's economy. Simultaneously, FARC guerrillas establish control over large rural areas of Meta, creating decades of armed conflict, displacement, and isolation.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-year">2016</div>
+        <div class="timeline-text">The Colombian Peace Agreement with FARC opens previously inaccessible areas. Tourism begins to develop around Caño Cristales, La Macarena, and the Llanos experience.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-year">2020s</div>
+        <div class="timeline-text">The national and departmental governments invest in tourism infrastructure, diversifying Meta's economy beyond oil. Population reaches over 1 million. The department's HDI of 0.798 ranks 7th nationally.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Meta Department Context -->
+<section class="map-section">
+  <div class="container reveal">
+    <div class="section-label">The Bigger Picture</div>
+    <h2 class="section-title">Meta Department at a Glance</h2>
+    <div class="cards-grid">
+      <div class="card">
+        <h3>29 Municipalities</h3>
+        <p>Organized into 4 subregions: Ariari, Villavicencio, Piedemonte, and Río Meta. Castilla la Nueva falls under the Piedemonte zone — the Andean foothills transitioning to plains.</p>
+      </div>
+      <div class="card">
+        <h3>$13.7B GDP</h3>
+        <p>Meta's economy is powered by petroleum, cattle, rice, palm oil, and increasingly tourism. It contributes significantly to Colombia's national oil output.</p>
+      </div>
+      <div class="card">
+        <h3>1.04M People</h3>
+        <p>Population has grown 33% since 2005, driven by Villavicencio's expansion and post-conflict return migration. Still one of the least densely populated departments at 12 people per km².</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>Built by <a href="https://github.com/Awhitter">Victoria</a> for Alec &mdash; Feb 2026</p>
+  <p style="margin-top:0.5rem; opacity:0.6;">Data sources: DANE 2018 Census, Wikipedia, Meta Department government</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
