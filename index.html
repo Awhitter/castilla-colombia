@@ -3,15 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Castilla la Nueva — Corazón de los Llanos Colombianos</title>
+<title>Castilla — Comuna 5, Medellín</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap');
 
   :root {
     --gold: #C8A951;
+    --paisa-orange: #E85D26;
     --green-deep: #1B4332;
     --green-mid: #2D6A4F;
-    --green-light: #40916C;
+    --blue-metro: #004B87;
     --cream: #FDFCF7;
     --warm-gray: #F5F0E8;
     --text: #1A1A1A;
@@ -36,9 +37,8 @@
     padding: 4rem 2rem;
     position: relative;
     background:
-      linear-gradient(180deg, rgba(27,67,50,0) 0%, rgba(27,67,50,0.85) 70%),
-      linear-gradient(135deg, #2D6A4F 0%, #52B788 40%, #95D5B2 70%, #D8F3DC 100%);
-    background-size: cover;
+      linear-gradient(180deg, rgba(0,75,135,0) 0%, rgba(27,67,50,0.9) 70%),
+      linear-gradient(135deg, #1B4332 0%, #2D6A4F 30%, #E85D26 70%, #C8A951 100%);
   }
 
   .hero::before {
@@ -46,8 +46,8 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 120% 60% at 30% 80%, rgba(200,169,81,0.15), transparent),
-      radial-gradient(ellipse 80% 40% at 70% 20%, rgba(82,183,136,0.2), transparent);
+      radial-gradient(ellipse 100% 50% at 50% 90%, rgba(0,0,0,0.3), transparent),
+      radial-gradient(ellipse 80% 40% at 70% 20%, rgba(232,93,38,0.15), transparent);
   }
 
   .hero-content {
@@ -57,7 +57,6 @@
   }
 
   .hero-label {
-    font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 0.75rem;
     letter-spacing: 0.2em;
@@ -69,26 +68,28 @@
   .hero h1 {
     font-family: 'Playfair Display', serif;
     font-weight: 900;
-    font-size: clamp(3rem, 8vw, 6rem);
-    line-height: 1.05;
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    line-height: 1.0;
     color: #fff;
     margin-bottom: 1.5rem;
   }
 
   .hero h1 em {
     font-style: italic;
+    display: block;
+    font-size: 0.45em;
     color: var(--gold);
+    margin-top: 0.3rem;
   }
 
   .hero-sub {
     font-size: 1.15rem;
     line-height: 1.7;
     color: rgba(255,255,255,0.85);
-    max-width: 600px;
+    max-width: 620px;
     font-weight: 300;
   }
 
-  /* ── Scroll indicator ── */
   .scroll-hint {
     position: absolute;
     bottom: 2rem;
@@ -104,98 +105,56 @@
     animation: pulse 2s ease-in-out infinite;
   }
 
-  .scroll-hint span {
-    width: 1px;
-    height: 40px;
-    background: rgba(255,255,255,0.3);
-  }
+  .scroll-hint span { width: 1px; height: 40px; background: rgba(255,255,255,0.3); }
 
-  @keyframes pulse {
-    0%, 100% { opacity: 0.5; }
-    50% { opacity: 1; }
-  }
+  @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
 
   /* ── Section base ── */
-  section {
-    padding: 5rem 2rem;
-  }
-
-  .container {
-    max-width: 1000px;
-    margin: 0 auto;
-  }
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1000px; margin: 0 auto; }
 
   .section-label {
-    font-weight: 600;
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--green-light);
-    margin-bottom: 0.75rem;
+    font-weight: 600; font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--paisa-orange); margin-bottom: 0.75rem;
   }
 
   .section-title {
-    font-family: 'Playfair Display', serif;
-    font-weight: 700;
-    font-size: clamp(2rem, 4vw, 3rem);
-    line-height: 1.15;
-    margin-bottom: 1.5rem;
-    color: var(--green-deep);
+    font-family: 'Playfair Display', serif; font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15;
+    margin-bottom: 1.5rem; color: var(--green-deep);
   }
 
   .prose {
-    font-size: 1.05rem;
-    line-height: 1.8;
-    color: var(--text-light);
-    max-width: 700px;
+    font-size: 1.05rem; line-height: 1.8; color: var(--text-light); max-width: 700px;
   }
-
   .prose + .prose { margin-top: 1.25rem; }
 
-  /* ── Stats row ── */
-  .stats-section {
-    background: var(--green-deep);
-    color: #fff;
-  }
+  /* ── Stats ── */
+  .stats-section { background: var(--green-deep); color: #fff; }
 
   .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 2.5rem;
-    text-align: center;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 2.5rem; text-align: center;
   }
 
   .stat-number {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.8rem;
-    font-weight: 700;
-    color: var(--gold);
-    line-height: 1;
-    margin-bottom: 0.5rem;
+    font-family: 'Playfair Display', serif; font-size: 2.8rem;
+    font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 0.5rem;
   }
 
-  .stat-label {
-    font-size: 0.85rem;
-    font-weight: 400;
-    color: rgba(255,255,255,0.7);
-    letter-spacing: 0.05em;
-  }
+  .stat-label { font-size: 0.85rem; color: rgba(255,255,255,0.7); letter-spacing: 0.05em; }
 
   /* ── Cards ── */
   .cards-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-    margin-top: 2.5rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem; margin-top: 2.5rem;
   }
 
   .card {
-    background: #fff;
-    border-radius: 12px;
-    padding: 2rem;
+    background: #fff; border-radius: 12px; padding: 2rem;
     box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-    border-top: 3px solid var(--green-light);
+    border-top: 3px solid var(--paisa-orange);
   }
 
   .card:hover {
@@ -204,144 +163,117 @@
   }
 
   .card h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.25rem;
-    color: var(--green-deep);
-    margin-bottom: 0.75rem;
+    font-family: 'Playfair Display', serif; font-size: 1.25rem;
+    color: var(--green-deep); margin-bottom: 0.75rem;
   }
 
-  .card p {
-    font-size: 0.9rem;
-    line-height: 1.7;
-    color: var(--text-light);
-  }
+  .card p { font-size: 0.9rem; line-height: 1.7; color: var(--text-light); }
 
   /* ── Map section ── */
-  .map-section {
-    background: var(--warm-gray);
-  }
+  .map-section { background: var(--warm-gray); }
 
   .map-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    align-items: center;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
   }
 
-  @media (max-width: 768px) {
-    .map-container { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 768px) { .map-container { grid-template-columns: 1fr; } }
 
   .map-embed {
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
-    aspect-ratio: 4/3;
+    border-radius: 12px; overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1); aspect-ratio: 4/3;
   }
 
-  .map-embed iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
+  .map-embed iframe { width: 100%; height: 100%; border: 0; }
+
+  /* ── Barrios list ── */
+  .barrios-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.75rem; margin-top: 2rem;
+  }
+
+  .barrio-tag {
+    background: #fff; padding: 0.75rem 1rem; border-radius: 8px;
+    font-size: 0.9rem; font-weight: 500; color: var(--green-deep);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    transition: transform 0.2s ease;
+  }
+
+  .barrio-tag:hover { transform: translateY(-2px); }
+  .barrio-tag.institucional {
+    background: var(--blue-metro); color: #fff; font-weight: 400;
   }
 
   /* ── Timeline ── */
-  .timeline {
-    position: relative;
-    margin-top: 2.5rem;
-    padding-left: 2rem;
-  }
+  .timeline { position: relative; margin-top: 2.5rem; padding-left: 2rem; }
 
   .timeline::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: linear-gradient(180deg, var(--gold), var(--green-light));
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(180deg, var(--paisa-orange), var(--green-deep));
   }
 
-  .timeline-item {
-    position: relative;
-    padding-bottom: 2rem;
-  }
+  .timeline-item { position: relative; padding-bottom: 2rem; }
 
   .timeline-item::before {
-    content: '';
-    position: absolute;
-    left: -2rem;
-    top: 0.35rem;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--gold);
-    border: 2px solid var(--cream);
+    content: ''; position: absolute; left: -2rem; top: 0.35rem;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--paisa-orange); border: 2px solid var(--cream);
     transform: translateX(-4px);
   }
 
   .timeline-year {
-    font-weight: 600;
-    font-size: 0.8rem;
-    color: var(--green-light);
-    letter-spacing: 0.1em;
-    margin-bottom: 0.25rem;
+    font-weight: 600; font-size: 0.8rem; color: var(--paisa-orange);
+    letter-spacing: 0.1em; margin-bottom: 0.25rem;
   }
 
-  .timeline-text {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: var(--text-light);
-  }
+  .timeline-text { font-size: 0.95rem; line-height: 1.6; color: var(--text-light); }
 
   /* ── Quote ── */
   .quote-section {
-    background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
-    text-align: center;
-    padding: 6rem 2rem;
+    background: linear-gradient(135deg, var(--green-deep) 0%, var(--blue-metro) 100%);
+    text-align: center; padding: 6rem 2rem;
   }
 
   blockquote {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.5rem, 3vw, 2.2rem);
-    font-style: italic;
-    color: #fff;
-    line-height: 1.5;
-    max-width: 750px;
-    margin: 0 auto 1.5rem;
+    font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-style: italic; color: #fff; line-height: 1.5;
+    max-width: 750px; margin: 0 auto 1.5rem;
   }
 
-  .quote-attr {
-    font-size: 0.85rem;
-    color: var(--gold);
-    letter-spacing: 0.1em;
+  .quote-attr { font-size: 0.85rem; color: var(--gold); letter-spacing: 0.1em; }
+
+  /* ── Landmarks list ── */
+  .landmarks-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem; margin-top: 2rem;
   }
+
+  .landmark {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 1rem; background: #fff; border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .landmark-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--paisa-orange); flex-shrink: 0;
+  }
+
+  .landmark-name { font-size: 0.9rem; color: var(--text); }
 
   /* ── Footer ── */
   footer {
-    padding: 3rem 2rem;
-    text-align: center;
-    font-size: 0.8rem;
-    color: var(--text-light);
-    border-top: 1px solid rgba(0,0,0,0.06);
+    padding: 3rem 2rem; text-align: center; font-size: 0.8rem;
+    color: var(--text-light); border-top: 1px solid rgba(0,0,0,0.06);
   }
 
-  footer a {
-    color: var(--green-light);
-    text-decoration: none;
-  }
+  footer a { color: var(--paisa-orange); text-decoration: none; }
 
-  /* ── Reveal animation ── */
+  /* ── Reveal ── */
   .reveal {
-    opacity: 0;
-    transform: translateY(30px);
+    opacity: 0; transform: translateY(30px);
     transition: opacity 0.7s ease, transform 0.7s ease;
   }
-
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
 </style>
 </head>
 <body>
@@ -349,14 +281,11 @@
 <!-- Hero -->
 <section class="hero">
   <div class="hero-content">
-    <div class="hero-label">Departamento del Meta, Colombia</div>
-    <h1>Castilla <em>la Nueva</em></h1>
-    <p class="hero-sub">Un municipio en las vastas llanuras colombianas — donde los Andes se rinden ante pastizales infinitos, la riqueza petrolera se encuentra con la cultura llanera, y los ríos marcan el ritmo de la vida.</p>
+    <div class="hero-label">Comuna 5 · Zona Noroccidental · Medellín</div>
+    <h1>Castilla<em>El barrio que le da la bienvenida a Medellín</em></h1>
+    <p class="hero-sub">Barrio obrero, corazón industrial, puerta de entrada a la ciudad desde el norte. Donde las fábricas de Coltejer y Fabricato forjaron una comunidad, y el Metro la conectó con el mundo.</p>
   </div>
-  <div class="scroll-hint">
-    bajar
-    <span></span>
-  </div>
+  <div class="scroll-hint">bajar<span></span></div>
 </section>
 
 <!-- Stats -->
@@ -364,20 +293,24 @@
   <div class="container">
     <div class="stats-grid reveal">
       <div>
-        <div class="stat-number">13,611</div>
-        <div class="stat-label">Población (Censo 2018)</div>
+        <div class="stat-number">148.490</div>
+        <div class="stat-label">Habitantes</div>
       </div>
       <div>
-        <div class="stat-number">503</div>
-        <div class="stat-label">km² de Superficie</div>
+        <div class="stat-number">610</div>
+        <div class="stat-label">Hectáreas</div>
       </div>
       <div>
-        <div class="stat-number">350m</div>
-        <div class="stat-label">Altitud</div>
+        <div class="stat-number">14</div>
+        <div class="stat-label">Barrios</div>
       </div>
       <div>
-        <div class="stat-number">3°50'N</div>
-        <div class="stat-label">Latitud</div>
+        <div class="stat-number">230</div>
+        <div class="stat-label">Hab/Hectárea</div>
+      </div>
+      <div>
+        <div class="stat-number">0.861</div>
+        <div class="stat-label">IDH (Alto)</div>
       </div>
     </div>
   </div>
@@ -387,59 +320,101 @@
 <section>
   <div class="container reveal">
     <div class="section-label">Panorama</div>
-    <h2 class="section-title">Puerta de los Llanos</h2>
-    <p class="prose">Castilla la Nueva se encuentra en el <strong>Departamento del Meta</strong>, parte de la región de la Orinoquía colombiana — las inmensas llanuras de pastizales al este de los Andes. El municipio queda a unos 90 kilómetros al sur de Villavicencio, la capital departamental con casi medio millón de habitantes.</p>
-    <p class="prose">El Meta es enorme — 85.635 km² (más grande que Austria), con más de un millón de habitantes, y marcado históricamente por su economía petrolera, la ganadería y la larga sombra del conflicto armado colombiano. El acuerdo de paz de 2016 con las FARC abrió regiones enteras al turismo y la inversión por primera vez en décadas.</p>
-    <p class="prose">El clima es monzónico tropical (Köppen Am), con intensas temporadas de lluvia que transforman los llanos en humedales estacionales, seguidas de sequías donde los pastizales se tornan dorados bajo cielos inmensos. Es un paisaje hecho para el caballo — y la cultura llanera sigue siendo el corazón de la identidad.</p>
+    <h2 class="section-title">La Comuna que Recibe a Medellín</h2>
+    <p class="prose">La <strong>Comuna 5 — Castilla</strong> es una de las 16 comunas de Medellín, ubicada en la zona noroccidental de la ciudad. Limita al norte con el municipio de Bello, al oriente con el Río Medellín, al sur con Robledo (Comuna 7) y al occidente con Doce de Octubre (Comuna 6).</p>
+    <p class="prose">Es la comuna que le da la bienvenida a todos los visitantes que llegan a la ciudad, ya sea por la Autopista Norte o por la carretera Medellín-Bogotá. Tiene una posición estratégica única para el comercio: tres vías principales la atraviesan — la Avenida Regional (carrera 63), la Autopista Norte (carrera 64C) y la carrera 65.</p>
+    <p class="prose">El estrato socioeconómico predominante es el 3 (medio-bajo) con el 81% de las viviendas. Es una comuna joven — más del 53% de su población tiene menos de 39 años. Un barrio obrero que creció alrededor de las fábricas y que hoy es un centro urbano vibrante conectado por el Metro.</p>
   </div>
 </section>
 
-<!-- Map + Context -->
+<!-- Map -->
 <section class="map-section">
   <div class="container">
     <div class="map-container reveal">
       <div>
         <div class="section-label">Ubicación</div>
-        <h2 class="section-title">Donde los Andes Terminan y Comienza la Llanura</h2>
-        <p class="prose">Castilla la Nueva pertenece a la subregión del Piedemonte — las estribaciones donde la Cordillera Oriental desciende hacia la inmensa planicie llanera. Limita con Acacías, Guamal, San Carlos de Guaroa y Cubarral.</p>
-        <p class="prose" style="margin-top:1rem">El Río Meta forma el límite nororiental del departamento, fluyendo hacia el este hasta unirse con el Orinoco. El municipio se encuentra en el corazón de la zona petrolera colombiana — con los campos Castilla y Chichimene entre los más productivos del país.</p>
+        <h2 class="section-title">Zona Noroccidental de Medellín</h2>
+        <p class="prose">Castilla es la comuna con menor pendiente de la Zona Noroccidental. Se localiza en la parte baja entre las quebradas La Madera y La Quintana, junto al Río Medellín.</p>
+        <p class="prose" style="margin-top:1rem">Tres estaciones del Metro de Medellín sirven a la comuna en su extremo oriental: <strong>Caribe</strong> (junto a la Terminal del Norte), <strong>Tricentenario</strong> y <strong>Acevedo</strong> (con transferencia a la Línea K y Línea P del Metrocable).</p>
       </div>
       <div class="map-embed">
-        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-73.85%2C3.7%2C-73.5%2C3.95&layer=mapnik&marker=3.833%2C-73.683" allowfullscreen loading="lazy"></iframe>
+        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-75.59%2C6.27%2C-75.54%2C6.31&layer=mapnik&marker=6.2937%2C-75.5683" allowfullscreen loading="lazy"></iframe>
       </div>
     </div>
   </div>
 </section>
 
-<!-- What Makes It Unique -->
+<!-- Historia -->
 <section>
   <div class="container">
-    <div class="section-label reveal">Carácter</div>
-    <h2 class="section-title reveal">Lo Que Define a Castilla la Nueva</h2>
+    <div class="section-label reveal">Historia</div>
+    <h2 class="section-title reveal">De Fincas Ganaderas a Comuna Urbana</h2>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-year">Años 30</div>
+        <div class="timeline-text">Aparecen las primeras construcciones en los terrenos de las familias Carvajal y Cock. Los trabajadores del matadero y de las fábricas Coltejer, Everfit y Fabricato se asientan aquí. Nace el barrio Castilla como núcleo original.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-year">1950</div>
+        <div class="timeline-text">El Plan Piloto de Medellín establece el costado occidental del río como zona de expansión urbana. La migración campo-ciudad, impulsada por la violencia política, acelera el crecimiento poblacional.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-year">1957–1958</div>
+        <div class="timeline-text">Se construyen el matadero, el coliseo de ferias y la Autopista Norte. Estos proyectos detonan el poblamiento de toda la zona.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-year">Años 60</div>
+        <div class="timeline-text">Se instalan plantas industriales, se construye el Hospital La María y la Carretera al Volador (hoy Carrera 65). El ICT ofrece viviendas por autoconstrucción en Alfonso López, Florencia, Girardot, Boyacá, Toscana. Se consolida el carácter obrero de la zona.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-year">Años 70</div>
+        <div class="timeline-text">El Instituto de Crédito Territorial urbaniza las zonas aledañas: Francisco Antonio Zea, Girardot, Boyacá, Las Brisas, Florencia. Se presentan invasiones en La María y La Candelaria.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-year">1978–79</div>
+        <div class="timeline-text">Los barrios aledaños a la Escuela de Carabineros Carlos Holguín se consolidan como barrios de policías: Boyacá las Brisas, Tejelo y Toscana.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-year">1995–2000s</div>
+        <div class="timeline-text">El Metro de Medellín llega a la comuna con las estaciones Caribe, Tricentenario y Acevedo. Transformación total de la movilidad y conectividad del sector.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-year">2015</div>
+        <div class="timeline-text">Se inaugura el Puente de la Madre Laura, conectando Castilla (Comuna 5) con Aranjuez (Comuna 4). En 2021 llega la Línea P del Metrocable con estación junto al SENA de Castilla.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Identidad -->
+<section class="map-section">
+  <div class="container">
+    <div class="section-label reveal">Identidad</div>
+    <h2 class="section-title reveal">Lo Que Define a Castilla</h2>
     <div class="cards-grid">
       <div class="card reveal">
-        <h3>Petróleo y Economía</h3>
-        <p>La economía del Meta ha dependido históricamente del petróleo y el gas, y Castilla la Nueva está en el centro de todo. Los campos petroleros de Castilla y Chichimene son de los más productivos del país. Esto ha traído inversión en infraestructura pero también las tensiones propias de las industrias extractivas.</p>
+        <h3>Raíces Obreras</h3>
+        <p>Castilla nació como barrio de trabajadores — los operarios de Coltejer, Fabricato y Everfit construyeron esta comunidad con sus propias manos, muchos a través del programa de autoconstrucción del ICT. Ese espíritu de esfuerzo colectivo sigue vivo.</p>
       </div>
       <div class="card reveal">
-        <h3>Cultura Llanera</h3>
-        <p>Los Llanos produjeron una de las tradiciones vaqueras más distintivas de América Latina. El llanero — con su destreza a caballo, la música de joropo y el coleo — es para Colombia lo que el gaucho es para Argentina. Los festivales que celebran esta herencia atraen visitantes de todo el país.</p>
+        <h3>Puerta del Norte</h3>
+        <p>Es literal: todo el que entra a Medellín desde el norte pasa por Castilla. La Autopista Norte, la Avenida Regional y la Carrera 65 la atraviesan. La Terminal de Transporte del Norte está en su territorio. Es el primer barrio que Medellín te muestra.</p>
       </div>
       <div class="card reveal">
-        <h3>Patrimonio Natural</h3>
-        <p>El Meta alberga Caño Cristales ("El Río de los Cinco Colores"), el Parque Nacional La Macarena y partes de Chiribiquete — Patrimonio de la Humanidad por la UNESCO. La era posconflicto ha desbloqueado un ecoturismo que fue imposible durante décadas.</p>
+        <h3>Conectada por el Metro</h3>
+        <p>Tres estaciones de Metro (Caribe, Tricentenario, Acevedo), más la nueva Línea P del Metrocable. Acevedo es punto de transferencia a la Línea K. Pocos barrios de Medellín tienen tanta infraestructura de transporte masivo.</p>
       </div>
       <div class="card reveal">
-        <h3>Renovación Posconflicto</h3>
-        <p>Grandes áreas del Meta estuvieron bajo control de las FARC por décadas. Desde el acuerdo de paz de 2016, el departamento ha invertido fuertemente en turismo, diversificación agrícola e infraestructura — transformándose de zona de conflicto a destino emergente.</p>
+        <h3>Centro Industrial</h3>
+        <p>Proleche, Colanta, Coca-Cola, Everfit-Indulana, Carrocería Antioquia, Zenú — grandes nombres de la industria antioqueña tienen presencia aquí. Además del Búnker de la Fiscalía General de la Nación y la Escuela de Carabineros Carlos Holguín.</p>
       </div>
       <div class="card reveal">
-        <h3>Pueblos Indígenas</h3>
-        <p>Los pueblos Sikuani, Jiw, Achagua y Guayupe tienen raíces profundas en el Meta. Sus lenguas, prácticas territoriales y tradiciones culturales representan miles de años de habitación en la Orinoquía — mucho antes de que Colombia existiera como nación.</p>
+        <h3>Vida de Barrio</h3>
+        <p>El Bulevar de Castilla (carrera 68 entre calles 94 y 98), el Parque Juanes de la Paz, la Biblioteca Comfenalco Castilla, el SENA de Manufactura, las ciclorrutas — una comuna con infraestructura social real para su gente.</p>
       </div>
       <div class="card reveal">
-        <h3>Centro Geográfico</h3>
-        <p>Al norte, en Puerto López, se encuentra un monumento que marca el centro geográfico exacto de Colombia — el Alto de Menegua. La posición central del Meta es tanto simbólica como práctica: conecta las tierras altas andinas con las vastas llanuras orientales.</p>
+        <h3>Joven y Diversa</h3>
+        <p>Más del 53% de la población tiene menos de 39 años. El 98% se identifica como mestizo/blanco, con presencia afrocolombiana e indígena. Predomina el estrato 3, con zonas de estrato 4 como Boyacá las Brisas y Tejelo.</p>
       </div>
     </div>
   </div>
@@ -447,83 +422,79 @@
 
 <!-- Quote -->
 <section class="quote-section">
-  <blockquote class="reveal">"Llano Grande de Colombia y Meta"</blockquote>
-  <div class="quote-attr reveal">— Motto of the Meta Department</div>
+  <blockquote class="reveal">"Castilla se constituyó en el núcleo alrededor del cual surgieron sectores que más tarde se consolidarían como barrios"</blockquote>
+  <div class="quote-attr reveal">— Historia de la Comuna 5, Medellín</div>
 </section>
 
-<!-- Timeline -->
+<!-- Barrios -->
 <section>
   <div class="container">
-    <div class="section-label reveal">Historia</div>
-    <h2 class="section-title reveal">Momentos Clave</h2>
-    <div class="timeline">
-      <div class="timeline-item reveal">
-        <div class="timeline-year">Precolonial</div>
-        <div class="timeline-text">Los pueblos Guayupe, Sikuani y otros indígenas habitan los Llanos y la cuenca del Río Meta durante milenios, desarrollando culturas adaptadas a los ciclos de inundación estacional de las llanuras.</div>
-      </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-year">Era Colonial</div>
-        <div class="timeline-text">Los colonizadores españoles avanzan hacia los Llanos, estableciendo haciendas ganaderas. La región sigue escasamente poblada — su inmensidad e inundaciones estacionales la hacen inhóspita para la agricultura europea.</div>
-      </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-year">1960</div>
-        <div class="timeline-text">El Meta se convierte oficialmente en el departamento número 17 de Colombia (1 de julio). Su bandera tiene 17 franjas horizontales para conmemorar esto. Villavicencio crece como capital regional.</div>
-      </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-year">1970s–2000s</div>
-        <div class="timeline-text">El descubrimiento de petróleo transforma la economía regional. Simultáneamente, las guerrillas de las FARC establecen control sobre grandes áreas rurales del Meta, creando décadas de conflicto armado, desplazamiento y aislamiento.</div>
-      </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-year">2016</div>
-        <div class="timeline-text">El Acuerdo de Paz colombiano con las FARC abre áreas antes inaccesibles. El turismo comienza a desarrollarse alrededor de Caño Cristales, La Macarena y la experiencia llanera.</div>
-      </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-year">2020s</div>
-        <div class="timeline-text">Los gobiernos nacional y departamental invierten en infraestructura turística, diversificando la economía del Meta más allá del petróleo. La población supera el millón. El IDH del departamento de 0,798 ocupa el 7° puesto nacional.</div>
-      </div>
+    <div class="section-label reveal">Territorio</div>
+    <h2 class="section-title reveal">14 Barrios + 4 Áreas Institucionales</h2>
+    <div class="barrios-grid reveal">
+      <div class="barrio-tag">Castilla</div>
+      <div class="barrio-tag">Tricentenario</div>
+      <div class="barrio-tag">Héctor Abad Gómez</div>
+      <div class="barrio-tag">Toscana</div>
+      <div class="barrio-tag">Boyacá</div>
+      <div class="barrio-tag">Las Brisas</div>
+      <div class="barrio-tag">Florencia</div>
+      <div class="barrio-tag">Tejelo</div>
+      <div class="barrio-tag">Girardot</div>
+      <div class="barrio-tag">Francisco Antonio Zea</div>
+      <div class="barrio-tag">Alfonso López</div>
+      <div class="barrio-tag">Belalcázar</div>
+      <div class="barrio-tag">Caribe</div>
+      <div class="barrio-tag">El Progreso</div>
+      <div class="barrio-tag institucional">Plaza de Ferias</div>
+      <div class="barrio-tag institucional">Oleoducto</div>
+      <div class="barrio-tag institucional">Cementerio Universal</div>
+      <div class="barrio-tag institucional">Terminal del Norte</div>
     </div>
   </div>
 </section>
 
-<!-- Meta Department Context -->
+<!-- Lugares -->
 <section class="map-section">
-  <div class="container reveal">
-    <div class="section-label">El Panorama General</div>
-    <h2 class="section-title">Departamento del Meta en Cifras</h2>
-    <div class="cards-grid">
-      <div class="card">
-        <h3>29 Municipios</h3>
-        <p>Organizados en 4 subregiones: Ariari, Villavicencio, Piedemonte y Río Meta. Castilla la Nueva pertenece a la zona del Piedemonte — las estribaciones andinas en transición hacia las llanuras.</p>
-      </div>
-      <div class="card">
-        <h3>$13.7B PIB</h3>
-        <p>La economía del Meta se impulsa con petróleo, ganadería, arroz, palma de aceite y cada vez más turismo. Contribuye significativamente a la producción petrolera nacional de Colombia.</p>
-      </div>
-      <div class="card">
-        <h3>1,04M Habitantes</h3>
-        <p>La población creció un 33% desde 2005, impulsada por la expansión de Villavicencio y el retorno migratorio posconflicto. Sigue siendo uno de los departamentos menos densamente poblados con 12 personas por km².</p>
-      </div>
+  <div class="container">
+    <div class="section-label reveal">Lugares Destacados</div>
+    <h2 class="section-title reveal">Puntos de Referencia</h2>
+    <div class="landmarks-grid reveal">
+      <div class="landmark"><div class="landmark-dot"></div><div class="landmark-name">Cementerio Universal</div></div>
+      <div class="landmark"><div class="landmark-dot"></div><div class="landmark-name">Terminal de Transporte del Norte</div></div>
+      <div class="landmark"><div class="landmark-dot"></div><div class="landmark-name">Plaza de Ferias y Coliseo Aurelio Mejía</div></div>
+      <div class="landmark"><div class="landmark-dot"></div><div class="landmark-name">Búnker de la Fiscalía</div></div>
+      <div class="landmark"><div class="landmark-dot"></div><div class="landmark-name">Santuario San Judas Tadeo</div></div>
+      <div class="landmark"><div class="landmark-dot"></div><div class="landmark-name">Bulevar de Castilla (Cra 68)</div></div>
+      <div class="landmark"><div class="landmark-dot"></div><div class="landmark-name">Parque Juanes de la Paz</div></div>
+      <div class="landmark"><div class="landmark-dot"></div><div class="landmark-name">Biblioteca Comfenalco Castilla</div></div>
+      <div class="landmark"><div class="landmark-dot"></div><div class="landmark-name">SENA Centro de Manufactura</div></div>
+      <div class="landmark"><div class="landmark-dot"></div><div class="landmark-name">Unidad Deportiva René Higuita</div></div>
+      <div class="landmark"><div class="landmark-dot"></div><div class="landmark-name">Estación Caribe (Metro)</div></div>
+      <div class="landmark"><div class="landmark-dot"></div><div class="landmark-name">Estación Tricentenario (Metro)</div></div>
+      <div class="landmark"><div class="landmark-dot"></div><div class="landmark-name">Estación Acevedo (Metro + Metrocable)</div></div>
+      <div class="landmark"><div class="landmark-dot"></div><div class="landmark-name">Puente de la Madre Laura</div></div>
+      <div class="landmark"><div class="landmark-dot"></div><div class="landmark-name">Florida Parque Comercial</div></div>
+      <div class="landmark"><div class="landmark-dot"></div><div class="landmark-name">Escuela de Carabineros Carlos Holguín</div></div>
+      <div class="landmark"><div class="landmark-dot"></div><div class="landmark-name">Metrosalud Castilla</div></div>
+      <div class="landmark"><div class="landmark-dot"></div><div class="landmark-name">ITM Sede Bachillerato</div></div>
     </div>
   </div>
 </section>
 
 <!-- Footer -->
 <footer>
-  <p>Hecho por <a href="https://github.com/Awhitter">Victoria</a> para Alec &mdash; Feb 2026</p>
-  <p style="margin-top:0.5rem; opacity:0.6;">Fuentes: Censo DANE 2018, Wikipedia, Gobernación del Meta</p>
+  <p>Hecho por <a href="https://github.com/Awhitter">Victoria</a> para Alec — Feb 2026</p>
+  <p style="margin-top:0.5rem; opacity:0.6;">Fuentes: DANE, Anuario Estadístico de Medellín, Encuesta Calidad de Vida, Wikipedia</p>
 </footer>
 
 <script>
-  // Scroll reveal
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
+      if (entry.isIntersecting) entry.target.classList.add('visible');
     });
   }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
-
   reveals.forEach(el => observer.observe(el));
 </script>
 </body>
